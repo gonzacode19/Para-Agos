@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensaje Secreto ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            /* Fondo inicial: solo aparece esta vez */
+            background: url('fondo0.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            padding: 50px 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            /* Transición suave para el cambio de fondo */
+            transition: background-image 2s ease-in-out;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ffb6c1; /* Rosa pastel */
+            text-shadow: 
+                -1px -1px 0 #333,
+                1px -1px 0 #333,
+                -1px 1px 0 #333,
+                1px 1px 0 #333,
+                0 0 10px #333; /* Contorno negro oscuro */
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ffb6c1; /* Rosa pastel */
+            text-shadow: 
+                -1px -1px 0 #333,
+                1px -1px 0 #333,
+                -1px 1px 0 #333,
+                1px 1px 0 #333,
+                0 0 10px #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            text-align: center;
+            background: rgba(255,255,255,0.7);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            color: #ff9ab8; /* Rosa pastel un poco más intenso para que se lea bien */
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.8rem;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            margin-bottom: 100px;
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background: #ff5252;
+        }
+
+        #hiddenMessage {
+            display: none;
+            opacity: 0;
+            max-width: 800px;
+            background: rgba(255,255,255,0.9);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 1.6rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            margin: 50px auto;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+            line-height: 1.8;
+            color: #ffb6c1; /* Rosa pastel para todo el bloque */
+        }
+
+        #hiddenMessage.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #hiddenMessage p {
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+            color: #ffb6c1;
+            text-shadow: 
+                -1px -1px 0 #333,
+                1px -1px 0 #333,
+                -1px 1px 0 #333,
+                1px 1px 0 #333,
+                0 0 8px #333; /* Contorno negro oscuro */
+        }
+
+        .heart {
+            position: fixed;
+            top: 0;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 2rem;
+            animation: float 15s infinite linear;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        #amorSticker {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: auto;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        #amorSticker.show {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Para la persona más especial de este mundo, espero que pases un feliz año nuevo❤️</h1>
+        
+        <p>
+            Gracias por hacer que cada juego sea mágico contigo, por tus risas y tu humor, 
+            por entenderme y por ser la razón por la que siempre quiero despertar y ver un mensaje tuyo. 
+            Esta página es un pequeño regalo para alguien que ilumina mis días... tú, aunque tengamos desacuerdos... siempre lo resolvemos, quiero que estes en mi 2026 y mas💗
+        </p>
+
+        <button id="unlockButton" onclick="checkPassword()">Solo para mi chica ❤️</button>
+
+        <div id="hiddenMessage">
+            <h2>¡Sí, cariño! Esto es solo para ti ❤️</h2>
+
+            <p>
+                Sé que últimamente hemos tenido muchos desacuerdos y algunos conflictos, pero eso no significa que te deje de amar ni un poquito menos. 
+                En una relación hay que amar a la persona tal como es, pero también estar dispuesto a cambiar por el otro. 
+                Yo estoy completamente dispuesto a hacerlo por ti, y confío plenamente en que tú también lo estás. 
+                Te amo con todo mi corazón ❤️
+            </p>
+
+            <p>
+                Si estás leyendo esto con una sonrisa... es porque sabés que esta página es 100% para ti, mi persona favorita.<br><br>
+
+                Aunque estemos a kilómetros de distancia, cada día siento que estás más cerca. 
+                Tus mensajes, tu humor, tus sentimientos, tus "buenas noches" antes de dormir... todo me hace feliz como nada más.<br><br>
+
+                Se que te gusta leer y ver ceries :> (ojalá algún día podamos leer y ver algo juntos en persona) 
+                y que seas mi duo y compañera viendo series, jugando, etc. 
+                Creo que uno de los mejores momentos que pasamos hasta ahora fue cuando fuimos a la inglesia: esas "confesiones" en la iglesia de Roblox que empiezaron serias y terminaron en carcajadas porque no podemos evitar bromear y ser cinceros... 
+                eso es lo que me enamora todos los días, tu personalidad y sentimientos.
+                También me encanta ir contigo a bailar aunque sea atraves de una pantalla, porque no importa el juego o el avatar, lo que importa es quien está detrás de esa pantalla y se que hay una gran persona ahí <3<br><br>
+
+                Te quiero muchísimo, más de lo que las palabras o cualquier juego pueden decir. 
+                Sos mi calma, mi risa, mi todo.<br>
+                Y aunque ahora sea a distancia, sueño todos los días con el momento en que pueda abrazarte de verdad y no soltarte nunca.<br><br>
+
+                Gracias por elegirme, por hacerme mejor y por ser vos.<br>
+                Quiero estar contigo siempre, mi princesa.<br><br>
+
+                Solo soy tuyo<br>
+                Att: Gonza❤️
+            </p>
+        </div>
+    </div>
+
+    <img src="amor.gif" alt="Amor ❤️" id="amorSticker">
+
+    <!-- Audio de fondo mejorado -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="agos.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <script>
+        // ←←← AQUÍ CAMBIÁS LA CONTRASEÑA CUANDO QUIERAS ←←←
+        const correctPassword = "tequieroagos";
+
+        // Fondos que rotarán DESPUÉS del inicial (sin fondo0.jpg)
+        const rotatingBackgrounds = [
+            'fondo1.jpg',
+            'fondo2.jpg',
+            'fondo3.jpg',
+            'fondo4.jpg',
+            'fondo5.jpg'
+        ];
+
+        let currentIndex = 0;
+
+        // Cambia el fondo cada 12 segundos (puedes cambiar el 12000)
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % rotatingBackgrounds.length;
+            document.body.style.backgroundImage = `url('${rotatingBackgrounds[currentIndex]}')`;
+        }, 12000);
+
+        const message = document.getElementById("hiddenMessage");
+        const button = document.getElementById("unlockButton");
+        const sticker = document.getElementById("amorSticker");
+        const audio = document.getElementById("backgroundMusic");
+
+        // Volumen suave
+        audio.volume = 0.5;
+
+        let musicUnlocked = false;
+
+        function tryPlayMusic() {
+            if (!musicUnlocked) {
+                audio.play().then(() => {
+                    musicUnlocked = true;
+                    console.log("¡Música reproducida con éxito! ❤️");
+                }).catch(e => {
+                    console.log("Todavía no se permite reproducir, esperando interacción...", e);
+                });
+            }
+        }
+
+        const events = ['click', 'touchstart', 'touchend', 'scroll', 'keydown', 'mousemove'];
+        events.forEach(event => {
+            document.addEventListener(event, tryPlayMusic, { once: true });
+        });
+
+        function checkPassword() {
+            let password = prompt("Ingresa la contraseña mágica ❤️ (solo mi chica la sabe)");
+
+            if (password && password.toLowerCase().trim() === correctPassword) {
+                message.classList.add("show");
+                button.style.display = "none";
+                sticker.classList.add("show");
+
+                setTimeout(() => {
+                    sticker.classList.remove("show");
+                }, 5000);
+
+                message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                createHearts(50);
+
+                tryPlayMusic();
+            } else if (password === null) {
+                // cancelado
+            } else {
+                alert("Jajaja no, esto no es para ti 😏\nSeguí buscando, curioso/a 😂");
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "A❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 10 + 10) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 15000);
+        }
+
+        setInterval(createHeart, 800);
+
+        function createHearts(count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(createHeart, i * 80);
+            }
+        }
+    </script>
+</body>
+</html>
